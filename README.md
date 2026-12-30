@@ -34,26 +34,22 @@ A retro full-stack clone of the original Tamagotchi game from the 80's. Create a
   ```
   npm install
   ```
-3. Create .env file at root directory, change values as needed (for use with MySQL database):
+3. Create an empty MySQL database:
   ```
-  DB_PASSWORD='password'
-  DB_HOST='localhost'
-  DB_USER='root'
-  DB_NAME='tamagotchi_db'
-  DB_PORT='3306'
-  ACCESS_TOKEN_SECRET={{a really long 64 bit string}}
-  REFRESH_TOKEN_SECRET={{an equally really long but distinct 64 bit string}}
+  CREATE DATABASE tamagotchi_db;
   ```
-4. Create & run MySQL Database:
-  * Install: 
-    * [MySQL Install (Mac)](https://dev.mysql.com/doc/mysql-osx-excerpt/5.7/en/osx-installation-pkg.html)
-    * [MySQL Workbench](https://www.mysql.com/products/workbench/)
-  * Run MySQL, from System Preferences.
-  * Open MySQL Workbench, not required but helps to see what's going on in the DB
+  * Need MySQL? See the [MySQL Install (Mac)](https://dev.mysql.com/doc/refman/8.4/en/macos-installation.html) guide. [MySQL Workbench](https://www.mysql.com/products/workbench/) isn't required, but it helps to see what's going on in the DB.
 
-5. Run application:
+4. Copy `.env.example` to `.env` and fill in the values:
   ```
-  node server.js
+  cp .env.example .env
+  ```
+  * To make a value for `ACCESS_TOKEN_SECRET`, run `openssl rand -hex 32`
+  * The app creates its own tables the first time it runs
+
+5. Run application (needs Node.js 20.19 or newer, below 25):
+  ```
+  npm start
   ```
 
 6. Open [localhost](http://localhost:8080/)
@@ -68,7 +64,7 @@ Project is created with:
 * Texture Packer (to create sprite sheets)
 * Javascript
 * MySql
-* Heroku
+* Vercel
 * Node.js
     * bcryptjs
     * dotenv
@@ -76,7 +72,6 @@ Project is created with:
     * jsonwebtoken
     * mysql2
     * sequelize
-    * uuid
 
 ## Usage
 

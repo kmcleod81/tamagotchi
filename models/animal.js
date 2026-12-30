@@ -1,10 +1,10 @@
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 module.exports = (sequelize, DataTypes) => {
   const Animal = sequelize.define('Animal', {
     uuid: {
       type: DataTypes.UUID,
-      defaultValue: sequelize.UUIDV1,
+      defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
     name: {
@@ -23,9 +23,11 @@ module.exports = (sequelize, DataTypes) => {
     },
     difficulty: {
       type: DataTypes.STRING,
+      validate: { isIn: [['easy', 'medium', 'hard']] },
     },
     species: {
       type: DataTypes.STRING,
+      validate: { isIn: [['bird', 'fish', 'mammal', 'turtle']] },
     },
     age: {
       type: DataTypes.INTEGER,
@@ -97,7 +99,7 @@ module.exports = (sequelize, DataTypes) => {
       species,
       total: 0,
       UserUuid,
-      uuid: uuidv4(),
+      uuid: randomUUID(),
     };
 
     atts.forEach((att, index) => {

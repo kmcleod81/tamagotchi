@@ -7,7 +7,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       primaryKey: true,
       type: DataTypes.UUID,
-      defaultValue: sequelize.UUIDV4,
+      defaultValue: DataTypes.UUIDV4,
     },
     email: {
       type: DataTypes.STRING,
@@ -34,31 +34,33 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    refreshToken: {
-      type: DataTypes.TEXT,
-    },
   });
 
   User.validPassword = (pw1, pw2) => bcrypt.compareSync(pw1, pw2);
 
-  User.generateAccessToken = (user) => jwt.sign(user.dataValues, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '24h' });
+  // The browser can read what's in a token, so it only holds the user's id and name.
+  User.generateAccessToken = (user) => jwt.sign(
+    { uuid: user.uuid, username: user.username },
+    process.env.ACCESS_TOKEN_SECRET,
+    { expiresIn: '24h' },
+  );
 
   User.authenticateToken = (req, res, next) => {
     const token = req.headers.authorization;
-    if (token === 'null') {
-      res.sendStatus(401);
+    if (!token || token === 'null') {
+      return res.sendStatus(401);
     }
-    jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
+    return jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, { algorithms: ['HS256'] }, (err, user) => {
       if (err) {
-        res.sendStatus(403);
+        return res.sendStatus(403);
       }
       req.user = user;
-      next();
+      return next();
     });
   };
 
   User.addHook('beforeCreate', (user) => {
-    user.password = bcrypt.hashSync(user.password, bcrypt.genSaltSync(10), null);
+    user.password = bcrypt.hashSync(user.password, bcrypt.genSaltSync(10));
   });
 
   User.associate = (models) => {

@@ -22,6 +22,6 @@ router.get('/play/:username/:animal', (req, res) => res.sendFile('tamagotchi.htm
 router.get('/how-to', (req, res) => res.sendFile('instructions.html', root));
 
 // catch-all
-router.get('*', (req, res) => res.sendFile('index.html', root));
+router.get('/{*page}', (req, res) => res.sendFile('index.html', root));
 
 module.exports = router;
