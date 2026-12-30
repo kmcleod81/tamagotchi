@@ -1,7 +1,7 @@
 {
   "name": "digitaldude",
   "version": "1.0.0",
-  "description": "This application is a remake of the original Tamagotchi game from the 80's. User logs in and plays with a chosen animal. Keeping it alive and keeping it alive for XX amount of time is the goal.",
+  "description": "This application is a remake of the original Tamagotchi game from the 90's. User logs in and plays with a chosen animal. Keeping it alive and keeping it alive for XX amount of time is the goal.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -22,7 +22,7 @@
   "bugs": {
     "url": "https://github.com/megan-pg/tamagotchi/issues"
   },
-  "homepage": "https://digitaldude.herokuapp.com/",
+  "homepage": "https://tamagotchi-jade.vercel.app",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
